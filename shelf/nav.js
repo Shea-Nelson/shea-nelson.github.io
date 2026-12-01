@@ -49,11 +49,10 @@ const here = /^\/bible-study(\/|$)/.test(path) ? "bible"
   : /^\/grok-lessons(\/|$)/.test(path) ? "lesson"
   : /^\/family-time(\/|$)/.test(path) ? "family"
   : /^\/game-library(\/|$)/.test(path) ? "games"
-  : /^\/kitchen\/recipes(\/|$)/.test(path) ? "recipes"
-  : /^\/kitchen\/planner(\/|$)/.test(path) ? "planner"
+  : /^\/kitchen(\/|$)/.test(path) ? "kitchen"
   : /^\/workout-app(\/|$)/.test(path) ? "workout"
   : "hub";
-const keys = ["workout", "recipes", "planner", "bible", "lesson", "family", "games", "hub"];
+const keys = ["workout", "kitchen", "bible", "lesson", "family", "games", "hub"];
 document.querySelectorAll("header.site nav a:not([target])").forEach((a, i) => {
   if (keys[i] === here) a.setAttribute("aria-current", "page");
   else a.removeAttribute("aria-current");
