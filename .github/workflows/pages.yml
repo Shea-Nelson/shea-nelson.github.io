@@ -19,8 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Report public sites missing from the All pages index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Report only. The script exits 0 unless --strict is passed, so unlisted
+        # sites stay a warning until they are added to the index or index-ignore.json.
+        run: python3 scripts/check_unlisted_sites.py
+      - name: Stage public site files
+        run: |
+          mkdir -p _site
+          cp -a index.html home.css manifest.webmanifest .nojekyll icons shelf _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
